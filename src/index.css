@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #0B0E11;
+  --color-steel: #12171D;
+  --color-amber-accent: #F59E0B;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: #0B0E11;
+    color: #F1F5F9;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #0B0E11;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Defer off-screen rendering work for faster initial paint */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+/* Subtle nav link underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -6px;
+  height: 1.5px;
+  width: 100%;
+  background-color: #F59E0B;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 180ms ease-out;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
+.nav-link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Page & hero entrance animations (end at transform: none so fixed overlays never get trapped) */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-fade-in-d1 {
+  animation: fade-in-up 380ms cubic-bezier(0.16, 1, 0.3, 1) 60ms backwards;
+}
+
+.animate-fade-in-d2 {
+  animation: fade-in-up 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+}
+
+.animate-fade-in-d3 {
+  animation: fade-in-up 440ms cubic-bezier(0.16, 1, 0.3, 1) 180ms backwards;
+}
+
+/* Shared-observer scroll reveal (GPU compositor only) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth crossfade for slideshow and product gallery image switching */
+@keyframes slide-fade {
+  from {
+    opacity: 0.25;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-slide-fade {
+  animation: slide-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Quiet slideshow progress hairline */
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: right center;
+  animation: slide-progress 5500ms linear forwards;
+}
+
+/* Smooth lightbox entrance */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-lightbox-in {
+  animation: lightbox-in 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Smooth mobile menu reveal */
+@keyframes menu-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-menu-down {
+  animation: menu-down 180ms ease-out backwards;
+}
+
+/* Smooth CSS-only accordion (keeps FAQ answers in DOM for AEO while animating height) */
+.faq-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease-out;
+}
+
+.faq-grid-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-grid > div {
+  overflow: hidden;
+}
+
+/* Subtle scrollbar hiding on horizontal product/blog carousels */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.35) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-d1,
+  .animate-fade-in-d2,
+  .animate-fade-in-d3,
+  .animate-slide-fade,
+  .animate-slide-progress,
+  .animate-lightbox-in,
+  .animate-menu-down {
+    animation: none !important;
+  }
+  .reveal-init,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .faq-grid,
+  .nav-link-underline::after {
+    transition: none !important;
+  }
+}
